@@ -5,7 +5,7 @@
 
 
 
-This is the official PyTorch implementation of the paper **Segmentation-Guided Multi-Task Diffusion Network for NSCLC Staging and Histological Subtyping with Interpretable Radiological Marker Discovery**.
+This is the official PyTorch implementation of the paper **Segmentation-Guided Multi-Task Diffusion Network for NSCLC Staging and Histological Subtyping**.
 
 <p align="center">
   <img src="fig/net.png" alt="Loadding" width="95%">
@@ -72,7 +72,7 @@ SIMD-Net
 │   ├── val                            # Validation data  
 │   │   └── ...
 │   └── test                           # Testing data  
-│   │   └── ...
+│       └── ...
 ├── DataLoader
 │   ├── loader_3D.py                   # Data loader for SIMD-Net
 │   └── loader_utils.py                # Utility functions for data loading
