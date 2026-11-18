@@ -1,4 +1,4 @@
-# Segmentation-Guided Multi-Task Diffusion Network for NSCLC Staging and Histological Subtyping with Interpretable Radiological Marker Discovery
+# Segmentation-Guided Multi-Task Diffusion Network for NSCLC Staging and Histological Subtyping
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6-orange?logo=pytorch)](https://pytorch.org/)
 [![CUDA](https://img.shields.io/badge/CUDA-12.2-green?logo=nvidia)](https://developer.nvidia.com/cuda-12-2-0-download-archive/)
