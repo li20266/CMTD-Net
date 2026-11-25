@@ -32,7 +32,7 @@ class Backbone(nn.Module):
         features = self.encoder(x)  # [f1,f2,f3,f4]
         cls_logits, cls_logits1, cls_feature, cls_feature1 = self.multi_classifier(features)
         seg_logits, coarse_logits, d4, d3 = self.decoder(features)
-        coarse_prob = torch.sigmoid(coarse_logits)  # 给分类用的 ROI 权重
+        coarse_prob = torch.sigmoid(coarse_logits)
         roi_feature = self.roi_pool(features, coarse_prob,decoder_feats=None)
 
         cls_feature, cls_feature1 = self.taskshare(cls_feature, cls_feature1)
@@ -55,38 +55,46 @@ class Backbone(nn.Module):
 
 
     def loss(self, pred_logits, target_mask, is_bbox):
-        pred = pred_logits.squeeze(1).float()
-        target = target_mask.squeeze(1).float()
-
-        total_loss = pred.new_tensor(0.0)
-
-        is_bbox = is_bbox.view(-1).long()
+        if pred_logits.dim() == 5:
+            pred_logits = pred_logits[:, 0]
+        if target_mask.dim() == 5:
+            target_mask = target_mask[:, 0]
+        is_bbox = is_bbox.long()
         mask_not = (is_bbox == 0)
         mask_bbox = (is_bbox == 1)
+        loss_sum = pred_logits.sum() * 0.0
+        sample_cnt = 0
 
         if mask_not.any():
-            total_loss = total_loss + F.binary_cross_entropy_with_logits(
-                pred[mask_not], target[mask_not]
+            l = F.binary_cross_entropy_with_logits(
+                pred_logits[mask_not], target_mask[mask_not], reduction='none'
             )
+            l = l.mean(dim=(1, 2, 3))
+            loss_sum = loss_sum + l.sum()
+            sample_cnt = sample_cnt + l.numel()
 
         if mask_bbox.any():
-            p = pred[mask_bbox]  # (B_box, D, H, W)
-            t = target[mask_bbox]
+            p = pred_logits[mask_bbox]
+            t = target_mask[mask_bbox]
 
-            # 沿 H 方向投影：max 聚合，"是否存在前景"的 logit
-            proj_h_logit = p.amax(dim=2)  # (B_box, D, W)
-            proj_h_target = (t.sum(dim=2) > 0).float()
+            p_h = p.amax(dim=2)
+            t_h = (t.amax(dim=2) > 0).float()
+            l_h = F.binary_cross_entropy_with_logits(p_h, t_h, reduction='none')
+            l_h = l_h.mean(dim=(1, 2))
 
-            # 沿 W 方向投影
-            proj_w_logit = p.amax(dim=3)  # (B_box, D, H)
-            proj_w_target = (t.sum(dim=3) > 0).float()
+            p_w = p.amax(dim=3)
+            t_w = (t.amax(dim=3) > 0).float()
+            l_w = F.binary_cross_entropy_with_logits(p_w, t_w, reduction='none')
+            l_w = l_w.mean(dim=(1, 2))
 
-            loss_h = F.binary_cross_entropy_with_logits(proj_h_logit, proj_h_target)
-            loss_w = F.binary_cross_entropy_with_logits(proj_w_logit, proj_w_target)
+            l = (l_h + l_w) / 2
+            loss_sum = loss_sum + l.sum()
+            sample_cnt = sample_cnt + l.numel()
 
-            total_loss = total_loss + loss_h + loss_w
+        if sample_cnt == 0:
+            return pred_logits.sum() * 0.0
 
-        return total_loss
+        return loss_sum / sample_cnt
 
 
 class ConditionalModel(nn.Module):
