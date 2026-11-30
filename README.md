@@ -4,7 +4,6 @@
 [![CUDA](https://img.shields.io/badge/CUDA-12.2-green?logo=nvidia)](https://developer.nvidia.com/cuda-12-2-0-download-archive/)
 
 
-
 This is the official PyTorch implementation of the paper **Collaborative Multi-Task Diffusion Network with Dual-Scale Feature Fusion for NSCLC Staging and Subtyping**.
 
 <p align="center">
