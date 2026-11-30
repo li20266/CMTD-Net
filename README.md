@@ -1,11 +1,11 @@
-# Segmentation-Guided Multi-Task Diffusion Network for NSCLC Staging and Histological Subtyping
+# Collaborative Multi-Task Diffusion Network with Dual-Scale Feature Fusion for NSCLC Staging and Subtyping
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6-orange?logo=pytorch)](https://pytorch.org/)
 [![CUDA](https://img.shields.io/badge/CUDA-12.2-green?logo=nvidia)](https://developer.nvidia.com/cuda-12-2-0-download-archive/)
 
 
 
-This is the official PyTorch implementation of the paper **Segmentation-Guided Multi-Task Diffusion Network for NSCLC Staging and Histological Subtyping**.
+This is the official PyTorch implementation of the paper **Collaborative Multi-Task Diffusion Network with Dual-Scale Feature Fusion for NSCLC Staging and Subtyping**.
 
 <p align="center">
   <img src="fig/net.png" alt="Loadding" width="95%">
