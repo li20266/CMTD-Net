@@ -21,7 +21,7 @@ This is the official PyTorch implementation of the paper **Collaborative Multi-T
 ## 🚀 Installation
 ```
 # Clone this code repository
-git clone at https://github.com/li20266/SIMD-Net.git
+git clone at https://github.com/li20266/CMTD-Net.git
 
 # Setup the environment
 conda create -n SIMDNet python=3.10
